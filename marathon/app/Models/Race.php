@@ -18,8 +18,21 @@ class Race extends Model
         return $query->getResultArray();
     }
 
+    public function hasaccess($id)
+    {
+        $db = db_connect();
+        $memberKey = session()->get('memberKey');
+        $sql = 'select MR.raceID from member_race MR inner join memberLogin ML on MR.memberID = ML.memberID where MR.raceID = ? and ML.memberKey = ? and MR.roleID = 2';
+        $query = $db->query($sql, [$id, $memberKey]);
+        return $query->getRow() !== null;
+    }
+
     public function get_race($id)
     {
+        if (! $this->hasaccess($id)) {
+            return null;
+        }
+
         $db = db_connect();
         $sql = 'Select * from race where raceID = ?';
         $query = $db->query($sql, [$id]);
@@ -55,6 +68,10 @@ class Race extends Model
 
     public function update_race($id, $name, $date, $location, $description)
     {
+        if (! $this->hasaccess($id)) {
+            return false;
+        }
+
         try {
             $db = db_connect();
             $sql = 'Update race set raceName = ?, raceDateTime = ?, raceLocation = ?, raceDescription = ? where raceID = ?';
@@ -67,6 +84,10 @@ class Race extends Model
 
     public function delete_race($id)
     {
+        if (! $this->hasaccess($id)) {
+            return false;
+        }
+
         try {
             $db = db_connect();
             $sql = 'Delete from race where raceID = ?';
