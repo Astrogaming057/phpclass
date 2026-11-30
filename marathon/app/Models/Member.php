@@ -22,6 +22,7 @@ class Member extends Model
                 $this->session = service('session');
                 $this->session->set('UID', $row->memberID);
                 $this->session->set('memberName', $row->memberName);
+                $this->session->set('memberID', $row->memberID);
                 $this->session->set('memberKey', $row->memberKey);
                 $this->session->set('roleID', $row->roleID);
                 return true;

@@ -30,8 +30,23 @@ class Race extends Model
     {
         try {
             $db = db_connect();
+            $memberID = session()->get('memberID');
+
+
+            // inserts into the race table
             $sql = 'Insert into race (raceName, raceDateTime, raceLocation, raceDescription) values (?, ?, ?, ?)';
             $query = $db->query($sql, [$name, $date, $location, $description]);
+
+
+
+            // gets the raceid of the last inserted row
+            $raceID = $db->insertID();
+
+            // inserts into the member_race table
+            $sql = 'Insert into member_race (memberID, raceID, roleID) values (?, ?, 2)';
+            $query = $db->query($sql, [$memberID, $raceID]);
+
+
             return true;
         } catch (\Exception $e) {
             return false;
