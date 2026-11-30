@@ -20,9 +20,10 @@ class Member extends Model
 
             if ($passwd == $DBPass && (int) $row->roleID === 4) {
                 $this->session = service('session');
-                $this->session -> start();
                 $this->session->set('UID', $row->memberID);
-                $this->session->set('roleID', $row->memberName);
+                $this->session->set('memberName', $row->memberName);
+                $this->session->set('memberKey', $row->memberKey);
+                $this->session->set('roleID', $row->roleID);
                 return true;
             }
 
