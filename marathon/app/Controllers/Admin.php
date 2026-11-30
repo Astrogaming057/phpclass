@@ -99,4 +99,12 @@ class Admin extends BaseController
         $data['marathon_page'] = 'true';
         return view('marathon_page', $data);
     }
+
+
+    public function logout()
+    {
+        $session = session();
+        $session->destroy();
+        return redirect()->to(base_url());
+    }
 }

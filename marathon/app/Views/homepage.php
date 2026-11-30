@@ -8,7 +8,7 @@
     <meta name="description" content="Run Master Software — race-day management with open APIs, plug-and-play interfaces, and cost-effective tools for organizers.">
     <meta name="author" content="Run Master Software">
 
-    <title>Run Master Software</title>
+    <title>Marathon Master</title>
 
     <base href="<?= base_url() ?>">
     <link href="<?= base_url('css/bootstrap.min.css') ?>" rel="stylesheet">

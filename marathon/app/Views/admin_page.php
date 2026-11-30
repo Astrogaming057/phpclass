@@ -12,7 +12,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
 
-    <title>SB Admin - Bootstrap Admin Template</title>
+    <title>Marathon Master - Dashboard</title>
 
     <base href="<?= base_url() ?>">
 

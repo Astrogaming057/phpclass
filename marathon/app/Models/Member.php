@@ -9,7 +9,7 @@ class Member extends Model
     public function user_login($email, $passwd)
     {
         $db = db_connect();
-        $sql = 'Select memberPassword, memberKey, roleID, memberID from memberLogin where memberEmail = ?';
+        $sql = 'Select * from memberLogin where memberEmail = ?';
         $query = $db->query($sql, [$email]);
         $row = $query->getFirstRow();
 
@@ -22,7 +22,7 @@ class Member extends Model
                 $this->session = service('session');
                 $this->session -> start();
                 $this->session->set('UID', $row->memberID);
-                $this->session->set('roleID', $row->roleID);
+                $this->session->set('roleID', $row->memberName);
                 return true;
             }
 
