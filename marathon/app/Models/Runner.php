@@ -38,59 +38,32 @@ class Runner extends Model
         }
     }
 
-    public function update_runner($apiKey, $runnerID, $name, $placement, $time)
+    
+
+    public function delete_runner($apiKey, $raceID, $memberID)
     {
-        $runner = $this->owned_runner($apiKey, $runnerID);
-        if (! $runner) {
-            return false;
+        if ($raceID === null || $raceID === '') {
+            return 'Missing raceID';
         }
-
-        try {
-            $db = db_connect();
-            $sql = 'update runner set runnerName = ?, runnerPlacement = ?, runnerTime = ? where runnerID = ?';
-            $db->query($sql, [$name, $placement, $time, $runnerID]);
-            return true;
-        } catch (\Exception $e) {
-            return false;
-        }
-    }
-
-    public function delete_runner($apiKey, $runnerID)
-    {
-        $runner = $this->owned_runner($apiKey, $runnerID);
-        if (! $runner) {
-            return false;
-        }
-
-        try {
-            $db = db_connect();
-            $sql = 'delete from runner where runnerID = ?';
-            $db->query($sql, [$runnerID]);
-            return true;
-        } catch (\Exception $e) {
-            return false;
-        }
-    }
-
-    private function owned_runner($apiKey, $runnerID)
-    {
-        if (! $runnerID) {
-            return null;
-        }
-
-        $db = db_connect();
-        $sql = 'select runnerID, raceID from runner where runnerID = ?';
-        $query = $db->query($sql, [$runnerID]);
-        $runner = $query->getRowArray();
-        if (! $runner) {
-            return null;
+        if ($memberID === null || $memberID === '') {
+            return 'Missing memberID';
         }
 
         $race = new Race();
-        if (! $race->hasaccess($runner['raceID'], $apiKey)) {
-            return null;
+        if (! $race->hasaccess($raceID, $apiKey)) {
+            return 'This API key does not own race ' . $raceID;
         }
 
-        return $runner;
+        try {
+            $db = db_connect();
+            $sql = "delete from member_race where memberID = ? and raceID = ? and roleID = '3'";
+            $db->query($sql, [$memberID, $raceID]);
+            if ($db->affectedRows() < 1) {
+                return 'No runner found for that member and race';
+            }
+            return true;
+        } catch (\Throwable $e) {
+            return $e->getMessage();
+        }
     }
 }

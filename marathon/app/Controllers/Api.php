@@ -44,32 +44,21 @@ class Api extends BaseController
         return $this->response->setJSON(['error' => $added]);
     }
 
-    public function update_runners($ApiKey)
-    {
-        $body = $this->body();
-        $runner = new Runner();
-        $updated = $runner->update_runner(
-            $ApiKey,
-            $body['runnerID'] ?? null,
-            $body['runnerName'] ?? '',
-            $body['runnerPlacement'] ?? '',
-            $body['runnerTime'] ?? ''
-        );
-        if ($updated) {
-            return $this->response->setJSON(['success' => true]);
-        }
-        return $this->response->setJSON(['error' => 'Could not update runner']);
-    }
+
 
     public function delete_runners($ApiKey)
     {
         $body = $this->body();
         $runner = new Runner();
-        $deleted = $runner->delete_runner($ApiKey, $body['runnerID'] ?? null);
-        if ($deleted) {
+        $deleted = $runner->delete_runner(
+            $ApiKey,
+            $body['raceID'] ?? null,
+            $body['memberID'] ?? null
+        );
+        if ($deleted === true) {
             return $this->response->setJSON(['success' => true]);
         }
-        return $this->response->setJSON(['error' => 'Could not delete runner']);
+        return $this->response->setJSON(['error' => $deleted]);
     }
 
     private function body(): array
