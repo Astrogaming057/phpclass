@@ -9,10 +9,10 @@ class Race extends Model
 {
 
 
-    public function get_races()
+    public function get_races($memberKey)
     {
         $db = db_connect();
-        $memberKey = session()->get('memberKey');
+
         $sql = 'select R.raceID, raceName, raceLocation, raceDescription, raceDateTime from race R inner join member_race MR on R.raceID = MR.raceID inner join memberLogin ML on MR.memberID = ML.memberID where ML.memberKey = ? and MR.roleID = 2';
         $query = $db->query($sql, [$memberKey]);
         return $query->getResultArray();

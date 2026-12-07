@@ -30,3 +30,11 @@ $routes->post('/update_race', 'Admin::update_race');
 $routes->get('/delete_race', 'Admin::delete_race');
 
 $routes->get('/logout', 'Admin::logout');
+
+
+//api
+$routes->get('/api/get_races/(:any)', 'Api::get_races/$1');
+$routes->get('/api/get_runners/(:any)/(:any)', 'Api::get_runners/$1/$2');
+$routes->post('/api/add_runners/(:any)', 'Api::add_runners/$1');
+$routes->put('/api/update_runners/(:any)', 'Api::update_runners/$1');
+$routes->delete('/api/delete_runners/(:any)', 'Api::delete_runners/$1');

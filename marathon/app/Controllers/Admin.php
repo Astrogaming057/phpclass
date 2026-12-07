@@ -29,9 +29,10 @@ class Admin extends BaseController
 
     public function manage_marathon(): string
     {
+        $memberKey = session()->get('memberKey');
         $this->requireLogin();
         $raceModel = new Race();
-        $races = $raceModel->get_races();
+        $races = $raceModel->get_races($memberKey);
         $data['races'] = $races;
         $data['marathon_page'] = 'true';
         return view('marathon_page', $data);
@@ -71,8 +72,9 @@ class Admin extends BaseController
         $this->requireLogin();
         $raceModel = new Race();
         $race = $raceModel->get_race($_GET['id']);
+        $memberKey = session()->get('memberKey');
         if ($race == null) {
-            $data['races'] = $raceModel->get_races();
+            $data['races'] = $raceModel->get_races($memberKey);
             $data['marathon_page'] = 'true';
             return view('marathon_page', $data);
         }
@@ -92,10 +94,12 @@ class Admin extends BaseController
 
     public function delete_race(): string
     {
+        $memberKey = session()->get('memberKey');
         $this->requireLogin();
         $raceModel = new Race();
         $raceModel->delete_race($_GET['id']);
-        $data['races'] = $raceModel->get_races();
+        
+        $data['races'] = $raceModel->get_races($memberKey);
         $data['marathon_page'] = 'true';
         return view('marathon_page', $data);
     }
