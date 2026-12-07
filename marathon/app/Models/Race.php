@@ -18,10 +18,12 @@ class Race extends Model
         return $query->getResultArray();
     }
 
-    public function hasaccess($id)
+    public function hasaccess($id, $memberKey = null)
     {
         $db = db_connect();
-        $memberKey = session()->get('memberKey');
+        if ($memberKey === null) {
+            $memberKey = session()->get('memberKey');
+        }
         $sql = 'select MR.raceID from member_race MR inner join memberLogin ML on MR.memberID = ML.memberID where MR.raceID = ? and ML.memberKey = ? and MR.roleID = 2';
         $query = $db->query($sql, [$id, $memberKey]);
         return $query->getRow() !== null;

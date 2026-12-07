@@ -1,7 +1,9 @@
 <?php
 
 namespace App\Controllers;
+
 use App\Models\Race;
+use App\Models\Runner;
 
 class Api extends BaseController
 {
@@ -19,18 +21,76 @@ class Api extends BaseController
 
     public function get_runners($ApiKey, $RaceId)
     {
-        return view('welcome_message');
+        $runner = new Runner();
+        $runners = $runner->get_runners($ApiKey, $RaceId);
+        if ($runners) {
+            return $this->response->setJSON($runners);
+        }
+        return $this->response->setJSON(['error' => 'No runners found']);
     }
+
     public function add_runners($ApiKey)
     {
-        return view('welcome_message');
+        $body = $this->body();
+        $runner = new Runner();
+        $runnerID = $runner->add_runner(
+            $ApiKey,
+            $body['raceID'] ?? null,
+            $body['runnerName'] ?? '',
+            $body['runnerPlacement'] ?? '',
+            $body['runnerTime'] ?? ''
+        );
+        if ($runnerID) {
+            return $this->response->setJSON(['runnerID' => $runnerID]);
+        }
+        return $this->response->setJSON(['error' => 'Could not add runner']);
     }
+
     public function update_runners($ApiKey)
     {
-        return view('welcome_message');
+        $body = $this->body();
+        $runner = new Runner();
+        $updated = $runner->update_runner(
+            $ApiKey,
+            $body['runnerID'] ?? null,
+            $body['runnerName'] ?? '',
+            $body['runnerPlacement'] ?? '',
+            $body['runnerTime'] ?? ''
+        );
+        if ($updated) {
+            return $this->response->setJSON(['success' => true]);
+        }
+        return $this->response->setJSON(['error' => 'Could not update runner']);
     }
+
     public function delete_runners($ApiKey)
     {
-        return view('welcome_message');
+        $body = $this->body();
+        $runner = new Runner();
+        $deleted = $runner->delete_runner($ApiKey, $body['runnerID'] ?? null);
+        if ($deleted) {
+            return $this->response->setJSON(['success' => true]);
+        }
+        return $this->response->setJSON(['error' => 'Could not delete runner']);
+    }
+
+    private function body(): array
+    {
+        $json = $this->request->getJSON(true);
+        if (is_array($json) && $json !== []) {
+            return $json;
+        }
+
+        $post = $this->request->getPost();
+        if (is_array($post) && $post !== []) {
+            return $post;
+        }
+
+        $raw = $this->request->getRawInput();
+        if (is_array($raw) && $raw !== []) {
+            return $raw;
+        }
+
+        return [];
     }
 }
