@@ -14,18 +14,18 @@ class Runner extends Model
         return $query->getResultArray();
     }
 
-    public function add_runner($apiKey, $raceID, $name, $placement, $time)
+    public function add_runner($apiKey, $raceID, $memberID)
     {
         $race = new Race();
-        if (! $raceID || $name === '' || ! $race->hasaccess($raceID, $apiKey)) {
+        if (! $raceID || ! $memberID || ! $race->hasaccess($raceID, $apiKey)) {
             return false;
         }
 
         try {
             $db = db_connect();
-            $sql = 'insert into runner (raceID, runnerName, runnerPlacement, runnerTime) values (?, ?, ?, ?)';
-            $db->query($sql, [$raceID, $name, $placement, $time]);
-            return $db->insertID();
+            $sql = 'insert into member_race (raceID, memberID, roleID) values (?, ?, ?)';
+            $db->query($sql, [$raceID, $memberID, 3]);
+            return true;
         } catch (\Exception $e) {
             return false;
         }

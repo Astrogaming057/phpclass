@@ -33,15 +33,13 @@ class Api extends BaseController
     {
         $body = $this->body();
         $runner = new Runner();
-        $runnerID = $runner->add_runner(
+        $added = $runner->add_runner(
             $ApiKey,
             $body['raceID'] ?? null,
-            $body['runnerName'] ?? '',
-            $body['runnerPlacement'] ?? '',
-            $body['runnerTime'] ?? ''
+            $body['memberID'] ?? null
         );
-        if ($runnerID) {
-            return $this->response->setJSON(['runnerID' => $runnerID]);
+        if ($added) {
+            return $this->response->setJSON(['success' => true]);
         }
         return $this->response->setJSON(['error' => 'Could not add runner']);
     }
