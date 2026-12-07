@@ -38,10 +38,10 @@ class Api extends BaseController
             $body['raceID'] ?? null,
             $body['memberID'] ?? null
         );
-        if ($added) {
+        if ($added === true) {
             return $this->response->setJSON(['success' => true]);
         }
-        return $this->response->setJSON(['error' => 'Could not add runner']);
+        return $this->response->setJSON(['error' => $added]);
     }
 
     public function update_runners($ApiKey)

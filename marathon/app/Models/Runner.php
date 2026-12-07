@@ -16,9 +16,16 @@ class Runner extends Model
 
     public function add_runner($apiKey, $raceID, $memberID)
     {
+        if ($raceID === null || $raceID === '') {
+            return 'Missing raceID';
+        }
+        if ($memberID === null || $memberID === '') {
+            return 'Missing memberID';
+        }
+
         $race = new Race();
-        if (! $raceID || ! $memberID || ! $race->hasaccess($raceID, $apiKey)) {
-            return false;
+        if (! $race->hasaccess($raceID, $apiKey)) {
+            return 'This API key does not own race ' . $raceID;
         }
 
         try {
@@ -26,8 +33,8 @@ class Runner extends Model
             $sql = 'insert into member_race (raceID, memberID, roleID) values (?, ?, ?)';
             $db->query($sql, [$raceID, $memberID, 3]);
             return true;
-        } catch (\Exception $e) {
-            return false;
+        } catch (\Throwable $e) {
+            return $e->getMessage();
         }
     }
 
